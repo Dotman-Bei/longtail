@@ -90,7 +90,7 @@ next JUP round opens at 50%.
 | D6 | Web app at `https://longtail.suitz.xyz` (builder's Vercel project; builder adds the domain). `API_PUBLIC_URL=https://longtail-api.suitz.xyz`; CORS allows the web origin. | builder, 2026-12-04 |
 | D7 | Design kit: option A, the one-off exception in §0, enforced by the check task. Every page (`/`, `/app`, `/proof`) passes the full gate on its own. On `/app` the hero is the live round card and the dealt moment is the bell. | builder, 2026-12-04 |
 | D8 | Settlement price = the **first** Pyth push update whose `publish_time ≥ bell`. Nobody can know it while trading is open (trading stops on-chain at `end_ts`). | builder approved Section 2, 2026-12-04 |
-| D9 | **Up wins only if close > open; a tie goes to Down.** This deviates from the brief's wording "at or above its open price"; Pyth prices carry 8 decimals, so ties are rare. Flip `tieGoesTo` in config if the builder prefers the brief's wording. | builder approved Section 2, 2026-12-04 |
+| D9 | **Up wins if close ≥ open (a tie goes to Up)**, matching the brief's "at or above its open price". The round card and the landing page state the rule in one line: "Up wins if <TOKEN> closes at or above its open price." Config `tieGoesTo: "up"`. | builder, spec approval 2026-12-04 |
 | D10 | Close of one round = open of the next: the settling update also opens the series' next round. Each round's evidence is published on-chain in its own transactions (memos). | builder approved Section 2 |
 | D11 | Settlement uses Pyth's aggregate price (many publishers, with a confidence interval) from a single update, not a TWAP: the push account holds only the latest update and Hermes (which serves history) needs a paid key. The confidence and EMA price are recorded in the evidence. | derived (brief: settlement norm) |
 | D12 | Markets are created from the SDK's instruction builders (exact `end_ts` on the bell), not `send.createMarket` (whose `endTs = now + duration` drifts). | derived (SDK source) |
@@ -187,7 +187,7 @@ docs/                        # pack, brief, tollgate, runsheet, this spec, plans
 | `repriceStopSeconds` | 10 | stop re-pricing this long before the bell |
 | `maxPriceAgeSeconds` | 120 | no open and no re-price on an older price |
 | `settleTimeoutSeconds` | 600 | after this long without a qualifying price the series shows `settle-waiting` (it keeps waiting) |
-| `tieGoesTo` | `"down"` | D9 |
+| `tieGoesTo` | `"up"` | D9 |
 | `floors` | `{ "sol": 0.5, "musdc": 250 }` | opens need SOL ≥ 0.5 and mUSDC ≥ `seedMusdc` + 250 |
 | `faucet` | `{ "enabled": true, "url": "https://pm-amm-devnet.vercel.app/api/faucet", "targetMusdc": 3000, "minIntervalSeconds": 3660 }` | house top-up (D18); `enabled: false` on mainnet |
 | `drip` | `{ "enabled": true, "lamports": 10000000, "perIpPerDay": 3, "dailyCapLamports": 500000000 }` | D19; `enabled: false` on mainnet |
@@ -412,7 +412,9 @@ feesProtocolUsdc, feesCreatorUsdc, claimsUsdc, roundsOpened, roundsSettled }` (d
 `house = { repriceSwaps, repriceTokenVolume, pnlUsdcByDay }`. `recentTrades` = the last 50 trader events
 `{ sig, time, wallet, kind, token, side, usdc }`. `rounds` = the last 200 settled rounds with `createTx`,
 `openEvidenceTx`, `resolveTx`, `pythTx`, open/close and side. The page links every signature and account to
-Solscan with the cluster parameter.
+Solscan with the cluster parameter, and carries the trust model below.
+
+**Trust model** (one paragraph, used verbatim in the README's *How it works* section and in the `/proof` copy): "Longtail's house creates and resolves every round. The pm-AMM has no oracle: the market's authority sets the winner. The house resolves each round from a published Pyth price update (the first one at or after the bell) and writes the evidence on-chain in the resolve transaction: the price, its publish time, the Pyth account and the transaction that posted it. Anyone can check a result against Pyth's own record on Solscan; nobody has to trust the house's word."
 
 ### 8.4 Leaderboard (cut line 2)
 
@@ -468,7 +470,8 @@ pnlUsdc, trades, volumeUsdc }`, the wallet shown shortened (`ABCD…WXYZ`) and l
 When the featured round's countdown reaches 0 the card shows "Settling…" (`status: closing`), then the result
 (`settled`): side, close vs open, links to the resolve transaction and the Pyth posting transaction, the
 user's Claim or Clear button, and "Next <TOKEN> round open at 50 %", which features the new round. The skill
-deals the moment's form.
+deals the moment's form. The round card always shows the rule in one line: "Up wins if <TOKEN> closes at or above
+its open price." (D9).
 
 ### 9.5 Error copy (`core/errors.ts`)
 
@@ -597,6 +600,13 @@ switch on `jup-demo` (`SERIES_ENABLED`, restart), how to rotate the Helius URL, 
 the **drip trade-off**: rounds and drips draw on one SOL budget. At the defaults that is about 50 new guests a day;
 more guests means cutting a series or funding more SOL.
 
+**H6 funding notes** (in the runbook's H6 step):
+- **mUSDC:** the house's first 1,000 mUSDC funds three series: each open needs the 250 seed plus the 250 floor, so
+  the fourth series waits for the first automatic top-up an hour later, or the builder claims twice, an hour apart.
+- **Devnet SOL:** devnetfaucet.org gives 20 SOL per claim (GitHub sign-in). Start the house with 10–12 SOL and the
+  gas wallet with 2 SOL, then top up daily (the house uses about 2.7 SOL a day at the defaults). The floors protect:
+  below 0.5 SOL the engine stops opening rounds and keeps settling.
+
 ## 11. Human gates (in execution order)
 
 | # | Gate | Profile |
@@ -608,7 +618,7 @@ more guests means cutting a series or funding more SOL.
 | H3 | Add the printed public key as a **read-only** deploy key on `Dotman-Bei/longtail` | account |
 | H4 | Vercel DNS: explicit `A` record `longtail-api` → the VPS public IPv4 (overrides the wildcard; use an Elastic IP, or re-point the record after any instance stop/start). Check `dig +short A longtail-api.suitz.xyz` = the VPS address; `dig +short CAA suitz.xyz` empty or includes `letsencrypt.org` | account |
 | H5 | Generate the house and gas keys with `keygen.cjs` into `/etc/longtail/`, fill `house.env`, run `ops/backup-key.sh` and copy the backup off the box | secret |
-| H6 | Fund the house (~30 devnet SOL, first 1,000 mUSDC faucet claim) and the gas wallet (~5.5 devnet SOL) | faucet |
+| H6 | Fund the house (start 10–12 devnet SOL from devnetfaucet.org, then top up daily; ~30 SOL over the event) with the first 1,000 mUSDC faucet claim, and the gas wallet (start 2 SOL; ~5.5 over the event). Notes in §10.7 | faucet |
 | H7 | `deploy.sh --smoke` → `SMOKE: PASS` | wallet |
 | H8 | `setup.sh --enable-site`, then the first `deploy.sh` → healthy | deploy |
 | H9 | Every later `deploy.sh` | deploy |
@@ -696,7 +706,8 @@ polish and the demo video with `jup-demo`; hard stop 18:00 WAT.
 
 The submission draft (`docs/gates/submission-draft.md`) states plainly that the repo `Dotman-Bei/longtail` was
 created on 2026-12-03 and all code is new in the hackathon window (D27); it names the pm-AMM program, the
-devnet cluster, the `/proof` URL as the Traction evidence, and the "Why the pm-AMM" argument from the brief.
+devnet cluster, the `/proof` URL as the Traction evidence, the "Why the pm-AMM" argument from the brief, and
+the trust model (§8.3). The README task (launch plan) carries the same trust-model paragraph.
 Build-time facts (live URLs, demo video, numbers) are marked `TBD-post-build`.
 
 ## 16. Risks
