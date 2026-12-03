@@ -13,8 +13,8 @@ Guide seat: mission control. Updated and committed after every decision. Written
 - **Submit requirement:** at least one link (GitHub, live demo or video); one submission per team; work must be built during the hackathon.
 
 ## Project repo
-- `Dotman-Bei/perps-and-prediction-markets-2026` (private), created by the guide 2026-12-03 per `references/repo-bootstrap.md`. Event-named; idea-forge Step 4 renames it once the project is named — update this line then.
-- Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\perps-and-prediction-markets-2026` (sibling of the kit; the path has a space).
+- **`Dotman-Bei/longtail`** (private). Created by the guide 2026-12-03 as `perps-and-prediction-markets-2026` per `references/repo-bootstrap.md`; renamed by idea-forge Step 4 after the brief landed (old name redirects on GitHub). Every kickoff's `REPO:` carries `Dotman-Bei/longtail`.
+- Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\perps-and-prediction-markets-2026` (folder keeps the OLD event name; origin already points at longtail; sibling of the kit; the path has a space).
 - Kit: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\build-system` (`~/hackathons/build-system` does not exist on this machine).
 
 ## Tollgate
@@ -42,7 +42,7 @@ Win the sponsor track. Read as: the Spark / $PREDICT **pm-AMM bounty** (the only
 | Step | Status | Artifact | Verified | Seat settings |
 |---|---|---|---|---|
 | 0a | **done** | `docs/resources/2026-12-03-perps-prediction-markets/` (INDEX, event, tracks, sponsors/{spark-predict-pm-amm,helius,orbitflare}, prior-art) + tollgate, pushed 05f665b | guide 2026-12-03: deadline/criteria match the live page; pm-AMM file is deep (addresses, SDK, fees, gotchas, on-chain stats); tollgate CLEAR | claude-opus-5-5 · high |
-| 0 | pending | `docs/idea-forge/*-brief.md` | — | opus · max |
+| 0 | **done** | `docs/idea-forge/2026-12-03-longtail-brief.md` (48dd145, pushed). Product **Longtail**: rolling up/down rounds on long-tail Solana tokens over the pm-AMM; house round engine + mobile web trade app + proof page/leaderboard | guide 2026-12-03: all sections present; feasibility notes carry pm-AMM ids/signatures/traps; re-tested Hermes 401, Jupiter Price v3 keyless 200, JUP Pyth push feed 8 s old | claude-opus-5-5 · max |
 | 1 | pending | spec + plans + manifest | — | opus · xhigh |
 | 3 preflight | pending | `docs/gates/*-gate-ledger.md` | — | sonnet · high |
 | 2 | pending | built tasks | — | opus · high |
@@ -51,10 +51,17 @@ Win the sponsor track. Read as: the Spark / $PREDICT **pm-AMM bounty** (the only
 
 Guide seat: claude-sonnet-5-5, effort high (attested by the user's session settings).
 
+## Calendar-fit call (guide, after the brief, 2026-12-03 evening)
+Fits, tight (~4.5 days to 22:00 WAT Dec 8). Longest pole = the round engine (create, seed, re-price, resolve, recycle). Schedule: architect done by midday Dec 4; engine + app on devnet and PUBLIC by Dec 5-6 (traction needs days of exposure); Dec 7 green + submit early (edits allowed); Dec 8 polish only, hard stop 18:00 WAT. **Cut order if behind (user-approved in the architect dialogue, never a hand-trim of the brief):** share card, then leaderboard, then memecoin (Jupiter Price v3) rounds; NEVER cut the engine, one-tap buy/cash-out/claim, or the proof page numbers. Money shot runs on JUP via the keyless Pyth push feed.
+
 ## Next action
-User opens a new chat tab in VS Code on the project repo, sets opus · max, pastes the Step 0 (idea-forge) kickoff. In parallel the user asks Spark the devnet-traction question (below).
+User opens a new chat tab in VS Code on the project repo, sets opus · xhigh, pastes the Step 1 (architect) kickoff. In parallel the user does the day-1 human items (Helius claim, devnet SOL, Spark question, pick a host for the long-running engine).
 
 ## Open blockers
+- **Host for the long-running round engine** (must run Dec 5 through Dec 15; Vercel cron is not enough). Architect to choose; any new account/billing is a human gate (Step 3 preflight).
+- **Devnet SOL for rent:** ~0.04-0.05 SOL per round, ~4-5 SOL/day at 4 tokens hourly; budget ~25-40 SOL through Dec 15 or size the cadence down. Kit playbook: `references/faucets/solana-devnet.md`.
+- **Helius claim** (human): dashboard.helius.dev signup, then message Telegram @bradyowen with the signup email. OrbitFlare lapses ~Dec 8.
+- Pyth feeds: only SOL, JUP, PYTH, JTO fresh on mainnet push feeds; BONK/WIF stale. Check a feed's age before opening a round.
 - **Open question (decides the traction strategy):** does devnet activity count as pm-AMM "Traction" (bounty's biggest weight)? No source says. User asks on t.me/sparkdotfun/4496 or @mathis_btc. Mainnet traction needs real USDC (human-only spend, user's call; mainnet today: 13 markets, ~147 txs ever, so any real usage stands out).
 - pm-AMM facts: program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` live on devnet + mainnet (same id); `@pm-amm/sdk` 0.2.0 TS-only (no Rust needed); manual resolution, no oracle. Verify at architect/executor time that 0.2.0 derives the post-Sprint-25 DAO before any mainnet swap.
 - Pack gaps (carried): launch video not transcribed; Telegram/X not readable; mainnet USDC volume not computed; submit-form fields unknown (Step 3 reads them).
