@@ -18,10 +18,10 @@ Guide seat: mission control. Updated and committed after every decision. Written
 - Kit: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\build-system` (`~/hackathons/build-system` does not exist on this machine).
 
 ## Tollgate
-- Report: none yet. Step 0a Stage 0 creates `docs/tollgate/<date>-tollgate.md`. No kickoff is handed over for a BLOCKED step.
+- Report: `docs/tollgate/2026-12-03-tollgate.md` (Step 0a Stage 0, commits 129b44d/05f665b). No kickoff is handed over for a BLOCKED step.
 - Guide pre-probe 2026-12-03 (informational, NOT the report): git OK · gh OK (Dotman-Bei) · claude-in-chrome responding in the guide session · node v22.23.4 · pnpm 10.33.0 · rustc/cargo 1.99.0 · Windows-side anchor-cli 0.30.1 (stale; ignore) · Windows-side `solana` MISSING (expected). **WSL Ubuntu-24.04: solana-cli 3.1.9 (Agave), cargo-build-sbf 3.1.9, platform-tools v1.52, anchor 1.0.2 via avm, node v24.22.3.** Disk: 52 GB free.
 - Known gotcha (from Blitz v10): Agave 3.1.10 is also installed in WSL; a bare `anchor --version` outside a workspace pinned with `solana_version` can flip the active Agave to 3.1.10. Probe Anchor as `~/.avm/bin/anchor-1.0.2 --version` or from inside the program dir; fix with `agave-install init 3.1.9`.
-- Verdicts: pending (0a Stage 0).
+- Verdicts (read by the guide 2026-12-03): **0a CLEAR · 0 CLEAR · 1 CLEAR · 2 CLEAR (stack rows pending the architect) · 2.5 CLEAR with conditionals (row 6 computer-use FAIL in the 0a session, row 12 elevenlabs FAIL; the 2.5 card re-probes) · 3 CLEAR with conditionals (row 7 inbox NOT PROBED, row 6; the Step-3 card must probe them)**. Routing: opus=claude-opus-5-5, sonnet=claude-sonnet-5-5, haiku=claude-haiku-5-5, per-spawn effort, no env-knob warnings. `.claude/agents/` not yet installed (the throwaway tab before Step 2 does it).
 
 ## Goal
 Win the sponsor track. Read as: the Spark / $PREDICT **pm-AMM bounty** (the only competitive sponsor prize on the page), with the main track as a same-build double-dip.
@@ -41,7 +41,7 @@ Win the sponsor track. Read as: the Spark / $PREDICT **pm-AMM bounty** (the only
 ## Step status
 | Step | Status | Artifact | Verified | Seat settings |
 |---|---|---|---|---|
-| 0a | pending | `docs/resources/<date>-perps-prediction-markets/` + tollgate | — | opus · high |
+| 0a | **done** | `docs/resources/2026-12-03-perps-prediction-markets/` (INDEX, event, tracks, sponsors/{spark-predict-pm-amm,helius,orbitflare}, prior-art) + tollgate, pushed 05f665b | guide 2026-12-03: deadline/criteria match the live page; pm-AMM file is deep (addresses, SDK, fees, gotchas, on-chain stats); tollgate CLEAR | claude-opus-5-5 · high |
 | 0 | pending | `docs/idea-forge/*-brief.md` | — | opus · max |
 | 1 | pending | spec + plans + manifest | — | opus · xhigh |
 | 3 preflight | pending | `docs/gates/*-gate-ledger.md` | — | sonnet · high |
@@ -52,7 +52,10 @@ Win the sponsor track. Read as: the Spark / $PREDICT **pm-AMM bounty** (the only
 Guide seat: claude-sonnet-5-5, effort high (attested by the user's session settings).
 
 ## Next action
-User opens a new chat tab in VS Code on the project repo, sets opus · high, pastes the Step 0a kickoff.
+User opens a new chat tab in VS Code on the project repo, sets opus · max, pastes the Step 0 (idea-forge) kickoff. In parallel the user asks Spark the devnet-traction question (below).
 
 ## Open blockers
-- None yet. Watch: where pm-AMM is deployed (devnet vs mainnet) and whether mainnet funds are needed. Mainnet spend is a human-only action, and the user's call.
+- **Open question (decides the traction strategy):** does devnet activity count as pm-AMM "Traction" (bounty's biggest weight)? No source says. User asks on t.me/sparkdotfun/4496 or @mathis_btc. Mainnet traction needs real USDC (human-only spend, user's call; mainnet today: 13 markets, ~147 txs ever, so any real usage stands out).
+- pm-AMM facts: program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` live on devnet + mainnet (same id); `@pm-amm/sdk` 0.2.0 TS-only (no Rust needed); manual resolution, no oracle. Verify at architect/executor time that 0.2.0 derives the post-Sprint-25 DAO before any mainnet swap.
+- Pack gaps (carried): launch video not transcribed; Telegram/X not readable; mainnet USDC volume not computed; submit-form fields unknown (Step 3 reads them).
+- RPC: OrbitFlare's free week likely lapses around deadline day; use Helius (1 month) for anything that must stay up through judging (to Dec 15).
