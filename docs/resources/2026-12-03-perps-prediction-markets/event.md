@@ -45,7 +45,10 @@ Prize pool "$51,000 · $50,000 main track + $1,000 bounties" · Registered **1,4
 > One question: could this be a real product that people will actually use? Judges look for a real user and problem, a working end-to-end demo, a reason it belongs on Solana, and quality of execution. If you're extending an existing project, judges score what you built during the hackathon, so make it clear what's new."
 
 - **Weights: none are published.** The page lists four things judges look for (real user and problem · working end-to-end demo · a reason it belongs on Solana · quality of execution) with no numbers or order of weight. Do not invent weights; treat them as equal unless a source says otherwise.
-- **Judges.** The "Partners" section shows three logo tiles, each captioned "Judging the main track", with image alt text **World**, **Phoenix**, **Solflare**, linking to https://world.xyz/, https://phoenix.trade/ and https://solflare.com/. No individual judge names are on the page (gap).
+- **Judges.** The "Partners" section shows three logo tiles, each captioned "Judging the main track", with image alt text **World**, **Phoenix**, **Solflare**, linking to https://world.xyz/, https://phoenix.trade/ and https://solflare.com/. The launch post adds "and more". No individual judge names are published (gap). What each judge runs (read 2026-12-03):
+  - **Phoenix**: "Phoenix: Trade Crypto, Stock & Pre-IPO Perps on Solana" (phoenix.trade, Chrome). A perps exchange with an order book, up to 25x on SOL, a 0.035% fee shown, and equity perps (CRWD, PANW, NET…). SOL-PERP 24h volume read: $14,928,443, OI $2,401,528. A perps-native judge.
+  - **World**: page title "world", meta description "World - Trade Everything" (world.xyz, curl). Its product was not explored further (gap).
+  - **Solflare**: "Solflare is the best Solana wallet for self-custody. Safely trade, stake, and hold your crypto and NFTs via browser extension and mobile app." (curl). A wallet judge, which plays to consumer and "markets inside the apps people already use".
 
 ## What to build (verbatim)
 
@@ -60,13 +63,13 @@ Prize pool "$51,000 · $50,000 main track + $1,000 bounties" · Registered **1,4
 
 > "**How to win.** Start with the launch video. Build a perpetuals or prediction markets product on Solana that people would actually use. Start something new, or add a feature to a project you already have: judges score what you build during the hackathon."
 
-- Launch video link on the page: https://x.com/solana/status/2127781103926952198. Its content is in `INDEX.md` (gap status there).
+- "Start with the launch video" links to https://x.com/solana/status/2127781103926952198. Its post text is quoted under Eligibility below. **The video itself was not transcribed** (no captions or transcript are reachable through text extraction; gap).
 
 ## Eligibility (verbatim)
 
 > "Individuals and teams, one submission per team. New projects and new features on existing projects are both welcome, as long as the work you submit was built during the hackathon. Open-source components are fine if you say so."
 
-- **"Built during the hackathon":** no start date or time is printed on the event page. The tagline says "One week", and the OrbitFlare card says "free for one week from the start of the hackathon". The exact start date is a gap; the futarchy proposal of 2026-09-25 shows the event was announced before late September.
+- **"Built during the hackathon":** no start date is printed on the event page. The launch post (https://x.com/solana/status/2127781103926952198, read in Chrome) is timestamped **"4:05 PM · Dec 1, 2026"** (shown in the browser's local time) and says: "The Solana perps and prediction markets hackathon is now live. With participation and judging from @PhoenixTrade, @world_xyz, @solflare, and more. Time to start building." So the build window is about **Dec 1 → Dec 8, 2026** ("One week"). Work committed before Dec 1 would count as an "existing project"; say what is new.
 
 ## Submission format (verbatim)
 
